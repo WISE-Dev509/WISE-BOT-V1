@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       LIMIT 1
     `;
 
-    if (users.length === 0) {
+    if (!users.length) {
       return res.status(401).json({
         success: false,
         authenticated: false
@@ -54,10 +54,11 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
-    return res.status(401).json({
+    console.error("AUTH ME ERROR:", error);
+
+    return res.status(500).json({
       success: false,
-      authenticated: false,
-      message: "Session invalide ou expirée"
+      message: "Erreur serveur"
     });
   }
 }
