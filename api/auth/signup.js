@@ -40,7 +40,11 @@ export default async function handler(req, res) {
       });
     }
 
-    if (typeof password !== "string" || password.length < 8 || password.length > 72) {
+    if (
+      typeof password !== "string" ||
+      password.length < 8 ||
+      password.length > 72
+    ) {
       return res.status(400).json({
         success: false,
         message: "Le mot de passe doit contenir entre 8 et 72 caractères"
@@ -81,7 +85,7 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
-    console.error("Signup error:", error.message);
+    console.error("SIGNUP ERROR:", error);
 
     return res.status(500).json({
       success: false,
