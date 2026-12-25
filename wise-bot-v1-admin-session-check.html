@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>WISE BOT — Control Panel</title>
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#191919;--gold:#d8ae53;--gold2:#f0d28a;--text:#f7f3e9;--muted:#a7a095;--line:#30291d;--green:#36c98a;--red:#f16b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.topline{height:4px;background:linear-gradient(90deg,#8b682b,var(--gold2),#8b682b)}
+main{max-width:760px;margin:auto;padding:18px 15px 105px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:16px;background:#15110a;border:1px solid #80632e;display:grid;place-items:center;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:22px;margin:0;letter-spacing:1.5px;color:var(--gold2)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}
+.tag{border:1px solid var(--line);border-radius:30px;padding:7px 10px;color:var(--gold2);font-size:11px}
+h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.gold{color:var(--gold2)}
+.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0}
+.hero{display:flex;align-items:center;gap:14px}.status{width:54px;height:54px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:24px;background:#201a0f}
+.heroText{flex:1}.heroText strong{display:block;font-size:16px}.state{font-size:12px;color:var(--muted);margin-top:4px}
+.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:700;cursor:pointer;font:inherit}
+.primary{background:linear-gradient(120deg,#f0d28a,#bd8e35);color:#171107;width:100%;font-weight:800}
+.secondary{background:#211b10;color:var(--gold2);border:1px solid #604a25}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#151515;border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:24px;color:var(--gold2)}.stat span{font-size:12px;color:var(--muted)}
+nav{position:fixed;z-index:5;bottom:calc(9px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:730px;margin:auto;display:flex;gap:5px;padding:7px;background:#171717;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 30px #000}
+nav button{flex:1;background:none;border:0;color:var(--muted);padding:10px 3px;border-radius:15px;font-size:12px}nav button.active{background:#2a2112;color:var(--gold2);font-weight:800}
+nav .ico{display:block;font-size:18px;margin-bottom:2px}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+input,select,textarea{width:100%;background:#0d0d0d;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin-top:6px}
+label{font-size:12px;color:var(--muted)}.field{margin:12px 0}
+.command{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #28231b}.command:last-child{border:0}.command strong{font-family:ui-monospace,monospace;color:var(--gold2)}.command small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.toggle{width:44px;height:25px;border:0;border-radius:20px;background:#393939;position:relative;flex:none;cursor:pointer}.toggle:after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;background:#ddd;border-radius:50%;transition:.18s}.toggle.on{background:#96712f}.toggle.on:after{left:22px;background:#fff1c9}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:var(--muted);font-size:11px;margin:3px}
+.chat{height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px}.bubble{padding:10px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:13px}.mine{align-self:flex-end;background:#42321a;color:#fff0cc}.bot{align-self:flex-start;background:#202020;border:1px solid var(--line)}
+.notice{font-size:12px;line-height:1.5;color:#c8bfae;background:#211b10;border:1px solid #594523;border-radius:13px;padding:12px;margin-top:12px}\n.pairbox{background:#151515;border:1px solid #604a25;border-radius:16px;padding:14px;margin:14px 0}\n.community{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}.community a{display:block;text-align:center;text-decoration:none;border-radius:13px;padding:13px 15px;font-weight:800}.community .group-link{background:linear-gradient(120deg,#f0d28a,#bd8e35);color:#171107}.community .channel-link{background:#211b10;color:var(--gold2);border:1px solid #604a25}.brand-logo{width:100%;max-height:170px;object-fit:contain;display:block;margin:4px auto 14px;border-radius:18px}.paircode{font:800 25px ui-monospace,monospace;letter-spacing:5px;text-align:center;color:var(--gold2);padding:14px;border:1px dashed #80632e;border-radius:12px;margin-top:10px;min-height:55px}
+.hide{display:none!important}.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
+.auth-wrap{max-width:480px;margin:8vh auto 30px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:12px 0}.auth-tabs button{background:#191919;color:var(--muted);border:1px solid var(--line);border-radius:11px;padding:11px 5px;font-weight:700}.auth-tabs button.active{background:#302411;color:var(--gold2);border-color:#80632e}.auth-title{color:var(--gold2);font-size:20px;margin:0 0 6px}.auth-message{font-size:13px;min-height:20px;color:var(--gold2);margin-top:10px}.auth-user{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 16px}@media(min-width:600px){main{padding-top:25px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.admin-tile{background:#171717;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--text);text-align:left}.admin-tile b{display:block;color:var(--gold2);margin-bottom:5px}.admin-tile small{color:var(--muted)}.admin-panel{background:#141414;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.admin-panel h3{margin:0 0 10px;color:var(--gold2);font-size:15px}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-stat{background:#0e0e0e;border:1px solid var(--line);border-radius:12px;padding:12px}.admin-stat b{display:block;color:var(--gold2);font-size:21px}.admin-stat span{font-size:11px;color:var(--muted)}.admin-note{border:1px dashed #70572c;border-radius:12px;padding:11px;color:#c8bfae;font-size:12px;line-height:1.5;margin-top:10px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{flex:1;min-width:120px}@media(min-width:600px){.admin-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body><div class="topline"></div><main id="app"></main><nav id="nav"></nav>
+<script>
+const categories = {
+"MAIN":["alive","chatid","cid","id","jid","lang","menu","owner","ping","runtime","server","stats","version"],
+"MEDIA":["apk","audiosticker","fb","ig","imgsticker","movie","photo2sticker","pinterest","play","react","save","screenshot","spotify","ssweb","sticker","take","tgstickers","tk","tourl","upload","url","video","vv","vv2"],
+"PROFILE":["bio","getbio","getgpp","getpp","menumusic","mysettings","profile","resetme","setbotimage","setbotname","setmenumusic","setprefix","whois"],
+"TOOLS":["autosavevcf","calc","channel","github","group","inviteinfo","poll","qr","repo","savedcontacts","soundsticker","ssticker","swch","toimg","tr","vcf"],
+"FUN & SOCIAL":["compliment","dare","fact","fancy","joke","love","quote","rate","roast","ship","truth"],
+"GROUP":["add","admins","delrules","goodbye","groupid","groupinfo","groupowner","groupstatus","hidetag","link","members","resetlink","revoke","rules","setdesc","setgname","setgpp","setgstatus","setrules","swgc","tagall","welcome"],
+"MODERATION":["acceptall","close","delete","demote","demoteall","kick","kickall","mute","muteall","open","promote","promoteall","purge","rejectall","unmute","unwarn","warn","warnings","warnreset"],
+"PROTECTION":["antibot","anticall","antidelete","antilink","antispam","antistatusmention","antistatutmention","antistickers","antivoice","antivv"],
+"AUTOMATION":["autoreactchn","autoread","autorecording","autostatutrect","autostatutview","autotyping","groupreact"],
+"OWNER":["andro-bug","block","blocklist","broadcast","bug","creategroup","diagnostic","group-bug","groups","ios-bug","join","leave","nodes","pair","private","public","reactchn","report","resetbot","servers","serverstatus","setbio","setpp","sudo","unblock"]
+};
+const safeDescriptions={alive:"Verifye si bot la disponib",menu:"Montre meni kòmand yo",owner:"Enfòmasyon sou pwopriyetè bot la",ping:"Teste repons bot la",runtime:"Tan bot la ap fonksyone",stats:"Estatistik bot la",version:"Vèsyon bot la",calc:"Kalkilatris senp",fact:"Bay yon enfòmasyon enteresan",joke:"Rakonte yon blag",quote:"Bay yon sitasyon",truth:"Kesyon verite",dare:"Defi amizan",rules:"Montre règ gwoup la",groupinfo:"Enfòmasyon jeneral gwoup la",admins:"Lis administratè gwoup la",members:"Lis manm gwoup la",antilink:"Kontwòl lyen nan gwoup la",antispam:"Kontwòl mesaj repete"};
+const all=Object.values(categories).flat();
+let enabled=JSON.parse(localStorage.getItem("wise_enabled")||"{}");
+let settings=JSON.parse(localStorage.getItem("wise_settings")||'{"prefix":".","mode":"private","owner":"Dev Doberto","version":"V1.9.2","botname":"WISE BOT"}');
+let tab="home",activeCategory="MAIN",chat=[];
+let authMode="login";
+let currentSession=null;
+let authBusy=false;
+async function apiRequest(url, method="GET", data=null){
+ const options={method,credentials:"same-origin",headers:{}};
+ if(data!==null){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(data)}
+ const response=await fetch(url,options);let result={};
+ try{result=await response.json()}catch{}
+ if(!response.ok)throw new Error(result.message||"Erè koneksyon ak sèvè a");
+ return result;
+}
+function renderAuth(message=""){
+ const app=document.getElementById("app"),admin=authMode==="admin",signup=authMode==="signup";
+ document.getElementById("nav").innerHTML="";
+ app.innerHTML=`<div class="auth-wrap"><header><div class="brand"><div class="logo"><img src="https://api.doberto-hub.shop/v1/u/svAN1YxbReNbxSs0.jpg" alt="WISE BOT"></div><div><h1>WISE BOT</h1><div class="sub">ESPACE SÉCURISÉ</div></div></div><span class="tag">V1.9.2</span></header>
+ <div class="card"><h2 class="auth-title">${admin?"Connexion Administrateur":signup?"Créer un compte":"Connexion utilisateur"}</h2>
+ <p class="muted">${admin?"Accès réservé à l’administration.":signup?"Crée ton compte avec ton adresse email.":"Connecte-toi à ton compte WISE BOT."}</p>
+ <div class="auth-tabs"><button type="button" data-auth="login" class="${authMode==="login"?"active":""}">Connexion</button><button type="button" data-auth="signup" class="${signup?"active":""}">Inscription</button><button type="button" data-auth="admin" class="${admin?"active":""}">Admin</button></div>
+ <form id="authForm">${signup?'<div class="field"><label>Nom</label><input id="authName" autocomplete="name" required minlength="2" maxlength="60"></div>':""}
+ ${admin?"":'<div class="field"><label>Adresse email</label><input id="authEmail" type="email" autocomplete="email" required></div>'}
+ <div class="field"><label>${admin?"Mot de passe administrateur":"Mot de passe"}</label><input id="authPassword" type="password" autocomplete="${signup?"new-password":"current-password"}" required minlength="${signup?8:1}"></div>
+ <button class="btn primary" id="authSubmit" type="submit">${admin?"SE CONNECTER COMME ADMIN":signup?"CRÉER MON COMPTE":"SE CONNECTER"}</button><div class="auth-message" id="authMessage" role="status">${esc(message)}</div></form></div>
+ <div class="notice">Ne partage jamais ton mot de passe. L’accès administrateur utilise un mot de passe séparé.</div></div>`;
+ document.querySelectorAll("[data-auth]").forEach(b=>b.onclick=()=>{authMode=b.dataset.auth;renderAuth()});
+ document.getElementById("authForm").onsubmit=async e=>{
+  e.preventDefault();if(authBusy)return;
+  const msg=document.getElementById("authMessage"),btn=document.getElementById("authSubmit");
+  const data={password:document.getElementById("authPassword").value};
+  if(!admin)data.email=document.getElementById("authEmail").value.trim();
+  if(signup)data.name=document.getElementById("authName").value.trim();
+  authBusy=true;btn.disabled=true;btn.textContent="Patiente...";msg.textContent="Connexion en cours...";
+  try{
+   if(admin){
+    await apiRequest("/api/admin/login","POST",data);
+    const verification=await apiRequest("/api/admin/me");
+    if(!verification.authenticated){
+     throw new Error("Koneksyon an pa valide: cookie Admin lan pa rive sou sèvè a. Tanpri rekonekte.");
+    }
+    currentSession={role:"admin"};
+   }
+   else if(signup){await apiRequest("/api/auth/signup","POST",data);authMode="login";authBusy=false;renderAuth("Kont ou kreye. Kounye a konekte.");return}
+   else{const result=await apiRequest("/api/auth/login","POST",data);currentSession={role:"user",user:result.user}}
+   authBusy=false;tab="home";render();
+  }catch(error){msg.textContent=error.message;authBusy=false;btn.disabled=false;btn.textContent=admin?"SE CONNECTER COMME ADMIN":signup?"CRÉER MON COMPTE":"SE CONNECTER"}
+ };
+}
+async function checkSession(){
+ try{const a=await apiRequest("/api/admin/me");if(a.authenticated){currentSession={role:"admin"};render();return}}catch{}
+ try{const u=await apiRequest("/api/auth/me");if(u.authenticated){currentSession={role:"user",user:u.user};render();return}}catch{}
+ currentSession=null;renderAuth();
+}
+const isOn=c=>enabled[c]!==false;
+function save(){localStorage.setItem("wise_enabled",JSON.stringify(enabled));localStorage.setItem("wise_settings",JSON.stringify(settings))}
+function menuText(cat){let cats=cat?[cat.toUpperCase()]:Object.keys(categories);return cats.map(k=>"『 "+k+" 』\\n"+categories[k].map(c=>"┋ ⬡ "+c).join("\\n")).join("\\n\\n")+"\\n\\n© Wise Bot"}
+function answer(raw){let p=settings.prefix;if(!raw.startsWith(p))return "Mwen konprann. Tape "+p+"menu pou wè kòmand yo.";let cmd=raw.slice(p.length).trim().split(/\\s+/)[0].toLowerCase();if(cmd==="menu")return menuText(raw.trim().split(/\\s+/)[1]?.toUpperCase());if(!all.includes(cmd))return "Kòmand sa a pa nan lis la. Tape "+p+"menu.";if(!isOn(cmd))return "Kòmand "+cmd+" dezaktive nan panèl la.";if(cmd==="ping"||cmd==="alive")return "🟢 WISE BOT aktif (mòd demonstrasyon).";if(cmd==="runtime")return "⏱️ Runtime demo: sesyon sa a.";if(cmd==="version")return "WISE BOT "+settings.version;if(cmd==="owner")return "👑 Owner: "+settings.owner;if(cmd==="stats")return "📊 Kòmand ki nan lis: "+all.length+" | Mòd: "+settings.mode;if(cmd==="calc")return "Egzanp: .calc 12+8 (kalkilatris sèvè poko konekte).";return "✅ Kòmand ."+cmd+" rekonèt. Fonksyon sa a bezwen backend WhatsApp la pou egzekite aksyon reyèl."}
+function render(){
+ if(!currentSession){renderAuth();return}
+ const app=document.getElementById("app");
+ let html=`<header><div class="brand"><div class="logo"><img src="https://api.doberto-hub.shop/v1/u/svAN1YxbReNbxSs0.jpg" alt="WISE BOT logo"></div><div><h1>WISE BOT</h1><div class="sub">WHATSAPP CONTROL PANEL</div></div></div><span class="tag">V1.9.2</span></header><div class="auth-user"><span class="muted">${currentSession.role==="admin"?"Administrateur":esc(currentSession.user?.email||"Utilisateur")}</span><button class="btn secondary" id="logout">Déconnexion</button></div>`;
+ if(tab==="home") html+=`<img class="brand-logo" src="https://api.doberto-hub.shop/v1/u/svAN1YxbReNbxSs0.jpg" alt="WISE BOT"><div class="community"><a class="group-link" href="https://chat.whatsapp.com/BvD25gQTiUw69P7HmzQqOR?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">REJOINDRE LE GROUPE WHATSAPP</a><a class="channel-link" href="https://whatsapp.com/channel/0029VbCaMGq72WTozSxzoc0o" target="_blank" rel="noopener noreferrer">SUIVRE LA CHAÎNE WHATSAPP</a></div><div class="card hero"><div class="status">⚪</div><div class="heroText"><strong>WhatsApp pa konekte</strong><div class="state">Backend poko konekte • Pa gen sesyon aktif</div></div><span class="chip">PRIVATE</span></div><div class="pairbox"><h2 class="gold">Konekte WhatsApp</h2><p class="muted">Antre nimewo kont ou a ak kòd peyi a. Egzanp: 509XXXXXXXX.</p><div class="field"><label>Nimewo WhatsApp</label><input id="phone" type="tel" inputmode="numeric" placeholder="509XXXXXXXX" autocomplete="tel"></div><button class="btn primary" id="pair">MANDE PAIRING CODE</button><div id="pairresult" class="paircode">------</div><p id="pairstatus" class="muted">Pairing Code poko disponib: backend koneksyon an poko enstale.</p></div><div class="notice">Sekirite: pa pataje Pairing Code ou ak pèsonn. Bouton sa a se koòdone a sèlman; li pap jenere yon fo kòd. Backend la dwe enstale epi verifye anvan koneksyon reyèl la.</div><div class="sectionHead"><h2>Estatistik</h2><span class="muted">V1.9.2</span></div><div class="grid"><div class="stat"><b>${all.length}</b><span>Kòmand ki nan lis la</span></div><div class="stat"><b>${all.filter(isOn).length}</b><span>Kòmand aktive</span></div><div class="stat"><b>${settings.mode.toUpperCase()}</b><span>Mòd bot</span></div><div class="stat"><b>${settings.prefix}</b><span>Prefiks</span></div></div><div class="card"><h2 class="gold">Enfòmasyon bot la</h2><div class="command"><span>Owner</span><strong>${esc(settings.owner)}</strong></div><div class="command"><span>Version</span><strong>${settings.version}</strong></div><div class="command"><span>WhatsApp</span><strong>Pa konekte</strong></div></div>`;
+ if(tab==="commands") html+=`<h2>Kòmand WISE BOT</h2><p class="muted">${all.length} kòmand prezan nan lis ou te bay la. Aktive oswa dezaktive yo.</p><input id="search" placeholder="Chèche yon kòmand..."><div id="cmdlist"></div>`;
+ if(tab==="test") html+=`<h2>Tès kòmand</h2><p class="muted">Teste repons demonstrasyon yo san WhatsApp reyèl.</p><div class="card"><div class="chat" id="chat">${chat.map(m=>`<div class="bubble ${m[0]}">${esc(m[1])}</div>`).join("")||'<div class="muted">Eseye .menu, .ping, .owner oswa .runtime</div>'}</div><div class="row"><input id="msg" placeholder="${settings.prefix}menu"><button class="btn secondary" id="send">Voye</button></div></div>`;
+ if(tab==="admin"){
+  if(currentSession.role!=="admin"){tab="home";render();return}
+  html+=`<h2 class="gold">Administrasyon WISE BOT</h2><p class="muted">Sant kontwòl administratè • V1</p>
+  <div class="admin-grid"><div class="admin-stat"><b>—</b><span>Total itilizatè</span></div><div class="admin-stat"><b>—</b><span>Itilizatè aktif</span></div><div class="admin-stat"><b>—</b><span>Bot konekte</span></div><div class="admin-stat"><b>—</b><span>Kòmand itilize</span></div><div class="admin-stat"><b>—</b><span>Manm VIP aktif</span></div><div class="admin-stat"><b>—</b><span>VIP ekspire</span></div></div>
+  <div class="admin-menu">
+   <button class="admin-tile" data-admin-section="users"><b>👥 Itilizatè</b><small>Chèche, bloke oswa debloke kont</small></button>
+   <button class="admin-tile" data-admin-section="vip"><b>👑 VIP</b><small>Plan 7/30 jou ak dire pèsonalize</small></button>
+   <button class="admin-tile" data-admin-section="payments"><b>💳 Peman Natcash</b><small>Verifye prèv, apwouve oswa refize</small></button>
+   <button class="admin-tile" data-admin-section="commands"><b>⌘ Kòmand</b><small>Jere kategori ak aksè Free/VIP</small></button>
+   <button class="admin-tile" data-admin-section="app"><b>⚙ Aplikasyon</b><small>Foto, non, anons ak antretyen</small></button>
+   <button class="admin-tile" data-admin-section="security"><b>🔐 Sekirite</b><small>Modpas, sesyon ak jounal aksyon</small></button>
+  </div><div id="adminDetails" class="admin-panel"><h3>Apèsi jeneral</h3><p class="muted">Chwazi yon seksyon pou wè zouti administrasyon li yo.</p><div class="admin-note">Done yo ap rete sou “—” jiskaske API Admin yo konekte ak Neon. Nou pa mete fo estatistik. Pa gen okenn ansyen kòmand ki retire.</div></div>`;
+ }
+ if(tab==="settings") html+=`<h2>Paramèt bot la</h2><div class="card"><div class="field"><label>Non bot la</label><input id="botname" value="${esc(settings.botname)}"></div><div class="field"><label>Non owner</label><input id="owner" value="${esc(settings.owner)}"></div><div class="field"><label>Prefiks kòmand</label><input id="prefix" maxlength="3" value="${esc(settings.prefix)}"></div><div class="field"><label>Mòd</label><select id="mode"><option value="private" ${settings.mode==="private"?"selected":""}>Private</option><option value="public" ${settings.mode==="public"?"selected":""}>Public</option></select></div><button class="btn primary" id="save">Sove paramèt yo</button></div><div class="notice">Paramèt sa yo sove nan navigatè telefòn sa a sèlman. Yo poko voye bay yon sèvè bot.</div>`;
+ app.innerHTML=html;
+ const logoutButton=document.getElementById("logout");
+ if(logoutButton)logoutButton.onclick=async()=>{logoutButton.disabled=true;try{await apiRequest(currentSession?.role==="admin"?"/api/admin/logout":"/api/auth/logout","POST")}catch(error){console.error(error)}currentSession=null;authMode="login";renderAuth("Tu es déconnecté.")};
+ const navItems=[["home","⌂","Akèy"],["commands","▦","Kòmand"],["test","☏","Tès"],["settings","⚙","Opsyon"]];if(currentSession.role==="admin")navItems.push(["admin","♛","Admin"]);document.getElementById("nav").innerHTML=navItems.map(x=>`<button class="${tab===x[0]?"active":""}" data-tab="${x[0]}"><span class="ico">${x[1]}</span>${x[2]}</button>`).join("");
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+ document.querySelectorAll("[data-admin-section]").forEach(b=>b.onclick=()=>{const section=b.dataset.adminSection;const titles={users:"Jesyon itilizatè",vip:"Jesyon VIP",payments:"Verifikasyon Natcash",commands:"Jesyon kòmand",app:"Paramèt aplikasyon",security:"Sekirite Admin"};const descriptions={users:"Rechèch pa non/Gmail, bloke/debloke ak rezon blokaj, detay kont ak aktivite.",vip:"Pri 7 jou ak 30 jou, dire pèsonalize, bay/retire VIP ak pwolongasyon abònman.",payments:"Lis demann peman, foto prèv, plan, montan, referans, apwouve/refize ak istwa tranzaksyon.",commands:"Ajoute, modifye, klase, efase oswa aktive/dezaktive kòmand; make chak kòmand Free oswa VIP.",app:"Chanje non/deskripsyon, telechaje oswa retire foto aplikasyon, pibliye anons ak mòd antretyen.",security:"Chanje modpas Admin, kontwole sesyon ak konsilte jounal aksyon administratè."};document.getElementById("adminDetails").innerHTML=`<h3>${titles[section]}</h3><p class="muted">${descriptions[section]}</p><div class="admin-note">Entèfas seksyon sa a pare kòm estrikti. Aksyon yo poko aktive: yo bezwen API sekirize ak baz done Neon. N ap konekte yo lè ou voye fichye api/, lib/ ak package.json yo.</div>`});
+ if(tab==="commands"){drawCommands();document.getElementById("search").oninput=drawCommands}
+ if(tab==="test"){const send=()=>{let el=document.getElementById("msg"),v=el.value.trim();if(!v)return;chat.push(["mine",v],["bot",answer(v)]);el.value="";render();document.getElementById("chat").scrollTop=99999};document.getElementById("send").onclick=send;document.getElementById("msg").onkeydown=e=>{if(e.key==="Enter")send()}}
+ if(tab==="settings")document.getElementById("save").onclick=()=>{settings.botname=document.getElementById("botname").value.trim()||"WISE BOT";settings.owner=document.getElementById("owner").value.trim()||"Owner";settings.prefix=document.getElementById("prefix").value.trim()||".";settings.mode=document.getElementById("mode").value;save();render()};
+ if(tab==="home")document.getElementById("pair").onclick=async()=>{const phone=document.getElementById("phone").value.replace(/\\D/g,"");const status=document.getElementById("pairstatus"),code=document.getElementById("pairresult");if(phone.length<10||phone.length>15){status.textContent="Tanpri antre yon nimewo konplè avèk kòd peyi a.";return}status.textContent="Backend poko disponib. Nou bezwen enstale epi teste sèvis koneksyon an anvan nou ka mande kòd la.";code.textContent="------";};
+}
+function drawCommands(){let q=document.getElementById("search").value.toLowerCase(),out="";for(let [cat,cmds] of Object.entries(categories)){let filtered=cmds.filter(c=>c.includes(q));if(!filtered.length)continue;out+=`<div class="card"><div class="sectionHead"><h2 class="gold">${cat}</h2><span class="muted">${filtered.length} kòmand</span></div>`+filtered.map(c=>`<div class="command"><div><strong>${settings.prefix}${c}</strong><small>${safeDescriptions[c]||"Kòmand "+cat.toLowerCase()}</small></div><button class="toggle ${isOn(c)?"on":""}" data-cmd="${c}" aria-label="Aktive ${c}"></button></div>`).join("")+"</div>"}document.getElementById("cmdlist").innerHTML=out||'<p class="muted">Pa gen rezilta.</p>';document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{let c=b.dataset.cmd;enabled[c]=!isOn(c);save();b.classList.toggle("on",isOn(c))})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+checkSession();
+</script></body></html>
